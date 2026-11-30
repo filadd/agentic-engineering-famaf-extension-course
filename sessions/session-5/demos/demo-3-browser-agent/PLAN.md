@@ -27,7 +27,7 @@ This is the closer for the "Pi, the self-building agent" talk (~5 min). The enti
 
 **Tech stack**: Vite + TypeScript, vanilla DOM (no framework), `@earendil-works/pi-agent-core` + `@earendil-works/pi-ai` + `@earendil-works/pi-schema` (tool parameters).
 
-**LLM**: Configurable at runtime via a settings screen. User enters a `provider/model` string (e.g. `zai/glm-5.2`) and an API key. Every built-in provider is registered at startup (`builtinModels()`) so any model in the catalog works. Settings persist in `localStorage`.
+**LLM**: Configurable at runtime via a settings screen. User enters a `provider/model` string (e.g. `zai/glm-5.4`) and an API key. Every built-in provider is registered at startup (`builtinModels()`) so any model in the catalog works. Settings persist in `localStorage`.
 
 ### Key components
 
@@ -47,11 +47,11 @@ This is the closer for the "Pi, the self-building agent" talk (~5 min). The enti
    - `getApiKey` callback that reads the key from settings (browsers have no env vars, so the key is passed explicitly)
    - Model: resolved from the settings `provider/model` string via `models.getModel(provider, model)`
 
-4. **LLM provider** — a `Models` collection from `builtinModels()` (`@earendil-works/pi-ai/providers/all`); provider SDKs load lazily on the first request. Calls go directly to the provider endpoint via native `fetch`. No backend proxy.
+4. **LLM provider** — a `Models` collection from `builtinModels()` (`@earendil-works/pi-ai/providers/all`); provider SDKs load lazily on the first request. Calls go to the provider endpoint via native `fetch`. Providers without CORS headers (Z.AI, OpenAI) go through the Vite dev proxy during `npm run dev`; there is no backend.
 
 5. **Preview renderer** — when the single file changes, sets `iframe.srcdoc` to the new content. Injects a console-capture script that posts `console.log` and errors back to the parent via `postMessage`.
 
-6. **Settings screen** — a gear icon in the chat panel header opens a modal with a text field for `provider/model` (e.g. `zai/glm-5.2`), a password field for the API key, and a save button. Values stored in `localStorage`.
+6. **Settings screen** — a gear icon in the chat panel header opens a modal with a text field for `provider/model` (e.g. `zai/glm-5.4`), a password field for the API key, and a save button. Values stored in `localStorage`.
 
 7. **Chat UI** — subscribes to agent events, renders streaming text deltas, tool call indicators, and user messages. Input box pinned at the bottom; message history scrolls above it.
 
@@ -120,7 +120,7 @@ Be concise in your explanations — let the code speak.
 ## Verification
 
 1. `npm install && npm run dev` — Vite dev server starts
-2. Click the settings gear, enter model (e.g. `zai/glm-5.2`) and API key, save
+2. Click the settings gear, enter model (e.g. `zai/glm-5.4`) and API key, save
 3. Type "build me a landing page for a coffee shop"
 4. Watch: agent streams text on the left, tool calls appear ("write…"), and the page assembles on the right in real time
 5. The preview should show a rendered self-contained HTML page

@@ -13,7 +13,7 @@ export interface Settings {
 const STORAGE_KEY = "pi-browser-agent-settings";
 
 const DEFAULT_SETTINGS: Settings = {
-	model: "zai/glm-5.2",
+	model: "zai/glm-5.4",
 	apiKey: "",
 };
 

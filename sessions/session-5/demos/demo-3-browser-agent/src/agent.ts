@@ -61,6 +61,24 @@ This keeps the page readable at every step of the stream.`;
 
 const models = builtinModels();
 
+// Z.AI and OpenAI send no CORS headers, so in dev their requests go through the Vite proxy (vite.config.ts).
+const DEV_PROXIES: Record<string, string> = {
+	"https://api.z.ai/api": "/api/zai",
+	"https://api.openai.com": "/api/openai",
+};
+
+const throughDevProxy = <T extends { baseUrl: string }>(model: T): T => {
+	if (!import.meta.env.DEV) {
+		return model;
+	}
+
+	const origin = Object.keys(DEV_PROXIES).find((url) => model.baseUrl.startsWith(url));
+
+	return origin == null
+		? model
+		: { ...model, baseUrl: location.origin + DEV_PROXIES[origin] + model.baseUrl.slice(origin.length) };
+};
+
 /** Create the browser agent with current settings. */
 export function createBrowserAgent(): Agent {
 	const settings = getSettings();
@@ -74,7 +92,7 @@ export function createBrowserAgent(): Agent {
 	const agent = new Agent({
 		initialState: {
 			systemPrompt: SYSTEM_PROMPT,
-			model,
+			model: throughDevProxy(model),
 			thinkingLevel: "off",
 			tools: browserTools,
 		},

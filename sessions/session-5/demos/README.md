@@ -29,6 +29,8 @@ npm install
 npm run dev
 ```
 
-El modelo (`proveedor/modelo`, por defecto `zai/glm-5.2`) y la API key se cargan desde el engranaje de la app y quedan en el `localStorage` del navegador. El pedido de la charla: *"armame una landing page para una cafetería"*.
+El modelo (`proveedor/modelo`, por defecto `zai/glm-5.4`) y la API key se cargan desde el engranaje de la app y quedan en el `localStorage` del navegador. El pedido de la charla: *"armame una landing page para una cafetería"*.
 
 Sirve cualquier `proveedor/modelo` del catálogo de `pi-ai` (salvo Amazon Bedrock, que no corre en el navegador). Como el navegador no tiene variables de entorno, la key se pasa explícita en cada pedido.
+
+Z.AI y OpenAI no mandan headers de CORS, así que con `npm run dev` la app les habla a través del proxy de Vite (`vite.config.ts`), que además descarta las cookies de `localhost` para que el proveedor no responda 431.
