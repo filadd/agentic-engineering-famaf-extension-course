@@ -1139,6 +1139,8 @@ let step = 0;
 // Inside kurasu the deck runs in a sandboxed iframe: the web moves it with kurasu:go messages and owns the
 // navigation, so the deck leaves the keys, the address bar and its own HUD alone. Other iframes (a review tool's
 // preview, for instance) send no kurasu:go, so the deck keeps its own controls until the first one arrives.
+// A framed deck never writes the address bar: in kurasu's srcdoc frame, with an opaque origin, replaceState throws
+// and would stop the script before it announces the manifest.
 const framed = window.parent !== window;
 let embedded = false;
 
@@ -1169,7 +1171,7 @@ const show = (entered, forward) => {
 
   $(".count").textContent = `${idx + 1} / ${slides.length}`;
   $(".stepdots").innerHTML = Array.from({ length: stepsOf(slide) }, (_, i) => `<i class="${i < step ? "on" : ""}"></i>`).join("");
-  if (!embedded) {
+  if (!framed) {
     history.replaceState(null, "", `${location.search}#${idx + 1}${step > 0 ? `.${step}` : ""}`);
   }
 };
