@@ -1,0 +1,7 @@
+go to master, pull and drop the merged brach
+then help me adjust the deck file for session 5 to support the kurasu API
+finally, create a single index file for both session 6 and session 5 decks (in that order) in ~/Downloads so we can use both in class today
+
+---
+
+rename the file to slides.html in downloads, commit and push the fix in the repo
