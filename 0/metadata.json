@@ -1,0 +1,85 @@
+{
+  "cli_version": "0.13.5",
+  "checkpoint_id": "01M8PSMFES9FVCH33KWH8CB99Q",
+  "session_id": "70d6ad31-aa36-472d-bb08-03f1ce4138cb",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-30T17:56:54.14072862Z",
+  "branch": "fix/session-5-kurasu-frame",
+  "checkpoints_count": 2,
+  "save_step_count": 1,
+  "files_touched": [
+    "sessions/session-5/demos/demo-3-browser-agent/src/agent.ts",
+    "sessions/session-5/demos/demo-3-browser-agent/vite.config.ts"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "2fd6bef9787f",
+  "checkpoint_transcript_start": 483,
+  "transcript_lines_at_start": 483,
+  "compact_transcript_start": 100,
+  "token_usage": {
+    "input_tokens": 120,
+    "cache_creation_tokens": 73178,
+    "cache_read_tokens": 6845946,
+    "output_tokens": 21020,
+    "api_call_count": 48
+  },
+  "session_token_usage": {
+    "input_tokens": 152,
+    "cache_creation_tokens": 164743,
+    "cache_read_tokens": 7928404,
+    "output_tokens": 32922,
+    "api_call_count": 63
+  },
+  "redaction": {
+    "replacements": 157,
+    "layers": {
+      "betterleaks": 1,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 6784,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-repl_7c534e37-aaef-4ac4-9ac6-86bd6b3545fc",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "superpowers:herdr"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "2fd6bef9787f",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 587,
+        "end": 588,
+        "entry_ids": [
+          "08015df1-b86c-4080-a099-d60a4188e366"
+        ],
+        "tool_use_id": "repl_7c534e37-aaef-4ac4-9ac6-86bd6b3545fc"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "repl_7c534e37-aaef-4ac4-9ac6-86bd6b3545fc"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: superpowers:herdr",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 3
+  }
+}

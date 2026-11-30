@@ -1,0 +1,70 @@
+kay, now help me validate that the demo's i put together are still working
+
+---
+
+we can use a herdr pane to test stuff on a pi session
+
+---
+
+did you run the demo without other extensions other than the subagent one?
+
+---
+
+did you validate demo 1?
+
+---
+
+demo 2 is done?
+
+---
+
+what about demo 3?
+
+---
+
+hmm i'm getting cors errors, how did i get over those?
+
+---
+
+getting this error now 431 Request Header Fields Too Large
+
+---
+
+<task-notification>
+<task-id>bb8jj61ne</task-id>
+<tool-use-id>repl_7b3710a1-7782-4763-9c08-0c2015b73649</tool-use-id>
+<output-file>/tmp/claude-1000/-home-agus-workspace-filadd-agentic-engineering-famaf-extension-course/70d6ad31-aa36-472d-bb08-03f1ce4138cb/tasks/bb8jj61ne.output</output-file>
+<status>completed</status>
+<summary>Background command "herdr agent prompt demo1 '# Demo 1 prompt
+
+Build a small Pi extension that adds a playful mascot to the TUI.
+
+The mascot should appear under the input bar and move on its own:
+- use a widget below the editor, not an overlay or command output
+- render a compact ASCII mascot on one or two lines
+- move it horizontally across the available terminal width
+- on each animation tick, give it a 10% chance to change direction
+- always reverse direction when it reaches either terminal b
+
+... [479 characters truncated] ...
+
+s
+- keep the code readable enough to explain live
+- guard TUI-only behavior so non-interactive modes do not break
+- start any timers on session start and clean them up on session shutdown
+- include the command I should run to test it locally with Pi
+' --wait --timeout 900000" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+it worked after your fix for me btw
+
+---
+
+let's close the panes, clean any code that shouldn't be there and commit the changes
+for the proxy, my idea is to use glm-5.4 instead, i tested it and seems to work
+
+---
+
+keep the node packages installed for demo 3
