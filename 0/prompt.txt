@@ -1,0 +1,200 @@
+yup, let's merge everything to master and push, delete the branch
+
+---
+
+help me create a new demo (demo 4) using pi-durable instead
+the idea is making use tldraw (you can check the canvas skill in ../cc-plugin-marketplace for reference) to create a collaborative canvas/whiteboard served by a local served and in which a pi-durable agent lives
+the idea is that multiple people can connect to that canvas and we can have the agent listen for particular events, like people adding stuff to the canvas and using the cursor chat
+the idea is that anyone can give the agent an instruction using the @agent in any item or on the chat and the agent complies by helping them do what they expect
+the agent environment should be tldraw itself, not sure how we can build the tools or the working environment adapter for that to happen tho, you need to figure it out
+the idea is that it can do pretty much everything other users can, create elements, write with the cursor chat, move stuff around, but avoid deleting stuff
+do an initial research on the framework and existing references and then provide a general plan of what you're about to do before starting
+
+---
+
+i'm worried about tldraw policy about only working locally tho; this is just a demo and was planning on sharing the link to the students, not sure if that's going to work tho
+is there any workarounds or other tools we can use instead?
+
+---
+
+let's include testing option 1
+
+---
+
+added the key, let's restart and give me the link through the tunnel
+
+---
+
+the cursor chat gets closed for me for some reason
+
+---
+
+that's fine, it works kinda
+one detail: is it possible to have multiple conversations in parallel with the agent? i'm thinking that maybe we can have the main agent be only an interface that receives instructions, coordinates forked subagents and answers back, but doesn't block itself doing work
+afaik there's not a built-in subagent tool, but we can build one following the reference demo for background agents, what do you think?
+
+---
+
+let's go ahead with that for now
+
+---
+
+why do cards and other shapes size doesn't adapt to the text as when an user writes?
+
+---
+
+also, does the agent get info of the actions of the users even when they don't pint them with @agent?
+
+---
+
+did you answer about the actions that happen in between or no?
+
+---
+
+i want to support a use case, not sure how to do it tho: let's say the user gives it a continuous action we want to perform, for example "help me do a retrospective in which everyone writes notes of things they liked and they didn't, and you group them together and add a summary under each group"
+the idea is that it reacts to each of the new notes added for that activity, maybe with some area boundary so it doesn't get confused about other stuff, and is probably something that needs to be handled by the subagent that's responsible for that task'
+
+---
+
+sounds good, some adjustments tho:
+- is there any way to know when a note loses focus? i would use that as the trigger to give the subagent the notification
+- how do we answer back to the subagent? just reference the agent and have it pass it through?
+
+---
+
+yes! also, if necessary include a system prompt for the coordinator so it properly understands it's roles and capabilities, and also the subagents capabilities; not sure if we did that already
+
+---
+
+the @retro name is an example right? this is generic for any agent name?
+
+---
+
+hmm it's not reacting to my notes
+
+---
+
+there you go, working now
+one detail: I'm expanding the frame so we have more space to add notes but the subagent keeps adjusting the size to match the content, can we avoid that?
+
+---
+
+can we clear up the data, restart the server and give me the tunnel url?
+
+---
+
+can the agent take screenshots of how things look?
+
+---
+
+let's go with 1
+
+---
+
+let's also add support for agents adding images on the canvas
+
+---
+
+and reading images from the canvas if that's not possible right now
+
+---
+
+did that got stuck?
+
+---
+
+got blocked again
+
+---
+
+it keeps blocking
+
+---
+
+and it's not answering my messages either
+
+---
+
+let's clear the DB
+
+---
+
+are we sure the screenshot works? it kept creating a diagram with overlaps and it wouldn't correct it when i asked
+let's drop the idea of adding images for now, and also the search images stuff
+also we should include the good practices from canvas regarding how to build and manage the canvas, spacings etc to the agent and subagents prompts so they are better at doing it
+
+---
+
+no need to include the areas, mockups and so on, only the rules about how to put together diagrams and shapes
+
+---
+
+once you're done clear the database and the canvas as well so i can try it again
+
+---
+
+when you ask for lines it gets stuck my man
+
+---
+
+i meant to say when you use the herdr command waiting for lines you get stuck
+
+---
+
+can we make it so any message on an agent's frame reaches them?
+
+---
+
+let add a delete tool, otherwise it can delete it's own arrows lol
+
+---
+
+one more detail i'm noticing: it's making small changes on a section, checking and then making other changes, even if all changes are related, how can we fix that? instructions on the system prompt?
+
+---
+
+let's stop everything and clear the db and the canvas so we can start anew later
+
+---
+
+can you remind me how each demo is run?
+
+---
+
+can you try starting the demo 4 again? i'm having issues with it
+
+---
+
+the tunnel was failing
+
+---
+
+can we do a production build with a single bundle instead?
+
+---
+
+got stuck?
+
+---
+
+can we compress the screnshots somehow to make them smaller? rgiht now they are 244kb which is a lot
+
+---
+
+let's test with webp
+
+---
+
+does ngrok have some limit?
+
+---
+
+let's compress the bundle for now
+
+---
+
+kay, let's stop the server for now and clear the conversation and the canvas
+
+---
+
+let's commit and push the demo 4
