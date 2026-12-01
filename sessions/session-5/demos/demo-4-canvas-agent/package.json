@@ -1,0 +1,39 @@
+{
+  "name": "demo-4-canvas-agent",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env server/main.ts",
+    "build": "NODE_ENV=development vite build",
+    "start": "npm run build && node --env-file-if-exists=.env server/main.ts --dist",
+    "tunnel": "cloudflared tunnel --url http://localhost:5174",
+    "tunnel:ngrok": "ngrok http 5174",
+    "check": "tsc -p ."
+  },
+  "dependencies": {
+    "@earendil-works/chord": "^1.7.0",
+    "@earendil-works/pi-ai": "^1.7.0",
+    "@earendil-works/pi-durable": "^1.7.0",
+    "@earendil-works/pi-schema": "^1.7.0",
+    "@tldraw/state": "^5.6.2",
+    "@tldraw/store": "^5.6.2",
+    "@tldraw/sync": "^5.6.2",
+    "@tldraw/sync-core": "^5.6.2",
+    "@tldraw/tlschema": "^5.6.2",
+    "@tldraw/utils": "^5.6.2",
+    "@vitejs/plugin-react": "^6.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tldraw": "^5.6.2",
+    "vite": "^8.4.0",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.0.2"
+  }
+}

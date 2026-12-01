@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Pizarrón con agente</title>
+		<style>
+			html,
+			body,
+			#root {
+				margin: 0;
+				height: 100%;
+			}
+			/* tldraw's tooltips render outside its container, so they fall back to the page font */
+			body {
+				font-family: "tldraw_sans", system-ui, sans-serif;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="root"></div>
+		<script type="module" src="/src/main.tsx"></script>
+	</body>
+</html>
